@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="Emma.css">
+    <title>EMMANUEL GLOBAL ENTERPRISES </title>
+</head>
+<body>
+    <div class="container">
+        <h1><i><strong> <em>YENZE GLOBAL ENTERPRISES</em></strong></i></h1>
+        <P><button>YENZE</button></P>
+        
+        <form>
+            <label for="bread">Bread (3,000 UGX each):</label>
+            <input type="number" id="bread" placeholder="Quantity">
+            <br><br>
+            <label for="milk">Milk (2,500 UGX each):</label>
+            <input type="number" id="milk" placeholder="Quantity">
+            <br><br>
+            <label for="eggs">Eggs (500 UGX each):</label>
+            <input type="number" id="eggs" placeholder="Quantity">
+            <br><br>
+            <button type="button" onclick="calculateTotal()">Calculate Total</button>
+            <p id="totalCost"></p>
+            <p id="errorMessage"></p>
+        </form>
+    </div>
+    <script>
+        function calculateTotal() {
+            // Retrieve input values
+            let breadQuantity = document.getElementById('bread').value;
+            let milkQuantity = document.getElementById('milk').value;
+            let eggsQuantity = document.getElementById('eggs').value;
+
+            // Validate input
+            if (breadQuantity === '' || milkQuantity === '' || eggsQuantity === '') {
+                document.getElementById('errorMessage').innerText = 'Please fill in all fields.';
+                document.getElementById('totalCost').innerText = '';
+                return;
+            }
+
+            // Convert to numbers
+            breadQuantity = Number(breadQuantity);
+            milkQuantity = Number(milkQuantity);
+            eggsQuantity = Number(eggsQuantity);
+
+            // Check for valid numbers
+            if (isNaN(breadQuantity) || isNaN(milkQuantity) || isNaN(eggsQuantity)) {
+                document.getElementById('errorMessage').innerText = 'Invalid input. Please enter numbers.';
+                document.getElementById('totalCost').innerText = '';
+                return;
+            }
+
+            // Check for negative numbers
+            if (breadQuantity < 0 || milkQuantity < 0 || eggsQuantity < 0) {
+                document.getElementById('errorMessage').innerText = 'Please enter non-negative numbers.';
+                document.getElementById('totalCost').innerText = '';
+                return;
+            }
+
+            // Calculate total
+            const breadPrice = 3000;
+            const milkPrice = 2500;
+            const eggsPrice = 500;
+            let total = (breadQuantity * breadPrice) + (milkQuantity * milkPrice) + (eggsQuantity * eggsPrice);
+
+            // Display total
+            document.getElementById('totalCost').innerText = 'Total Cost: ' + total + ' UGX';
+            document.getElementById('errorMessage').innerText = '';
+        }
+    </script>
+</body>
+</html>
